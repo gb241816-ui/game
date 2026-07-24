@@ -4,7 +4,7 @@
 > 현재 단계: 게임의 전체 구조와 핵심 규칙 정의  
 > 아직 게임 구현은 시작하지 않는다.
 
-세부 피해량, 직업 기본 능력치, 몬스터 및 보스 체력은 [전투 밸런스 초안](03-combat-balance.md)에서 관리한다. 스테이지별 등장 수, 역할 조합, 권장 레벨, 경험치, 상태 이상, 최종 보스 공격은 [스테이지 진행 및 콘텐츠 밸런스 초안](04-stage-progression.md)에서 관리한다. 몬스터 외형, 웨이브 위치, 상태 이상 배치와 보스 공격 연출은 [몬스터·웨이브·보스 연출 기획서](05-monsters-encounters-boss-direction.md)에서 관리한다. 배경, 플레이어 외형, UI, 내부 세계관, 결과 화면과 아이언툼은 [배경·캐릭터·UI·스토리 기획서](06-visual-ui-story.md)에서 관리한다. 게임 제목과 로고, 아이언툼 세부 패턴과 기록 보상, 사운드 및 설정은 [제목·아이언툼·사운드·설정 기획서](07-title-iron-tomb-audio-settings.md)에서 관리한다. 직업 선택, 스탯 화면, 저장, 튜토리얼과 규칙 우선순위는 [플레이어 흐름·저장·튜토리얼·규칙 점검서](08-player-flow-save-tutorial-audit.md)에서 관리한다. 실시간 입력, 회피, 공격 취소, 검사 변신 유지와 마법사 마나는 [실시간 전투 및 직업 자원 규칙](10-realtime-combat-resource-rules.md)에서 관리한다. HTML 구조와 웹 기술 방향은 [HTML 웹 게임 기술 기획서](11-html-technical-plan.md)에서 관리한다. 이후 기획 순서는 [다음 기획 단계 로드맵](09-next-steps-roadmap.md)을 따른다.
+세부 피해량, 직업 기본 능력치, 몬스터 및 보스 체력은 [전투 밸런스 초안](03-combat-balance.md)에서 관리한다. 스테이지별 등장 수, 역할 조합, 권장 레벨, 경험치, 상태 이상, 최종 보스 공격은 [스테이지 진행 및 콘텐츠 밸런스 초안](04-stage-progression.md)에서 관리한다. 몬스터 외형, 웨이브 위치, 상태 이상 배치와 보스 공격 연출은 [몬스터·웨이브·보스 연출 기획서](05-monsters-encounters-boss-direction.md)에서 관리한다. 배경, 플레이어 외형, UI, 내부 세계관, 결과 화면과 묵철거신은 [배경·캐릭터·UI·스토리 기획서](06-visual-ui-story.md)에서 관리한다. 게임 제목과 로고, 묵철거신 세부 패턴과 기록 보상, 사운드 및 설정은 [제목·묵철거신·사운드·설정 기획서](07-title-iron-tomb-audio-settings.md)에서 관리한다. 직업 선택, 스탯 화면, 저장, 튜토리얼과 규칙 우선순위는 [플레이어 흐름·저장·튜토리얼·규칙 점검서](08-player-flow-save-tutorial-audit.md)에서 관리한다. 실시간 입력, 회피, 공격 취소, 검사 변신 유지와 마법사 마나는 [실시간 전투 및 직업 자원 규칙](10-realtime-combat-resource-rules.md)에서 관리한다. HTML 구조와 웹 기술 방향은 [HTML 웹 게임 기술 기획서](11-html-technical-plan.md)에서 관리한다. 이후 기획 순서는 [다음 기획 단계 로드맵](09-next-steps-roadmap.md)을 따른다.
 
 소형 맵 크기와 일반 몬스터·보스의 랜덤 공격은 [소형 맵 및 랜덤 공격 AI 규칙](12-compact-map-random-ai.md)에서 관리한다.
 

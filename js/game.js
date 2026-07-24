@@ -1,6 +1,6 @@
 "use strict";
 
-// 백층검로: 아이언툼 — 외부 라이브러리 없이 동작하는 Canvas 액션 RPG
+// 백층검로 — 외부 라이브러리 없이 동작하는 Canvas 액션 RPG
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -291,7 +291,7 @@ function renderHub() {
     <div><dt>최고 스테이지</dt><dd>${activeSlot.highestStage}</dd></div>
     <div><dt>보스 격파</dt><dd>${Math.floor((activeSlot.highestStage - 1) / 10)} / 10</dd></div>
     ${isSword ? `<div><dt>환생 횟수</dt><dd>${activeSlot.rebirthCount}</dd></div>` : ""}
-    <div><dt>아이언툼 도전</dt><dd>${activeSlot.ironTomb.attempts}</dd></div>`;
+    <div><dt>묵철거신 도전</dt><dd>${activeSlot.ironTomb.attempts}</dd></div>`;
   $("#stage-slider").max = activeSlot.highestStage;
   $("#stage-slider").value = selectedStage;
   $("#iron-tomb-button").classList.toggle("hidden", !activeSlot.ironTomb.unlocked);
@@ -445,7 +445,7 @@ function startStage(stage, iron = false) {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(gameLoop);
   canvas.focus();
-  showCombatMessage(iron ? "IRON TOMB" : `STAGE ${stage}`);
+  showCombatMessage(iron ? "MUKCHEOL COLOSSUS" : `STAGE ${stage}`);
 }
 
 function retryStage() {
@@ -477,7 +477,7 @@ function spawnEnemy(index) {
   if (iron) {
     combat.enemies.push(makeEnemy({
       x: 0, z: arenaRadius * .34, role: 0, hp: 10_000_000_000, attack: 1_000_000, defense: 5000,
-      name: "아이언툼", boss: true, iron: true, atlas: 0, height: 7, speed: .85
+      name: "묵철거신", boss: true, iron: true, atlas: 0, height: 7, speed: .85
     }));
     return;
   }
@@ -1161,7 +1161,7 @@ function showResult(victory) {
   const wasIron = combat.iron;
   const stage = combat.stage;
   showScreen("result-screen");
-  $("#result-kicker").textContent = wasIron ? "IRON TOMB RECORD" : victory ? "STAGE COMPLETE" : "DEFEATED";
+  $("#result-kicker").textContent = wasIron ? "MUKCHEOL COLOSSUS RECORD" : victory ? "STAGE COMPLETE" : "DEFEATED";
   $("#result-title").textContent = wasIron ? "도전 기록" : victory ? `${stage} 스테이지 클리어` : "쓰러졌습니다";
   $("#result-details").innerHTML = wasIron
     ? `생존 시간 <b>${combat.activeTime.toFixed(1)}초</b><br>누적 피해 <b>${format(combat.damageToIron)}</b><br>회피 횟수 <b>${combat.player.dodges}</b>`
@@ -1174,7 +1174,7 @@ function showResult(victory) {
   };
   if (!victory || wasIron) add("다시 도전", "primary", retryStage);
   if (victory && !wasIron && stage < 100) add("다음 스테이지", "primary", () => startStage(stage + 1));
-  if (victory && stage === 100) add("아이언툼 도전", "danger", () => startStage(100, true));
+  if (victory && stage === 100) add("묵철거신 도전", "danger", () => startStage(100, true));
   add("탑의 문으로", "ghost", enterHub);
 }
 
@@ -1463,7 +1463,7 @@ function drawIronEndOverlay() {
 function updateHud(force = false) {
   if (!combat) return;
   const p = combat.player;
-  $("#hud-stage").textContent = combat.iron ? "IRON TOMB" : `STAGE ${combat.stage}`;
+  $("#hud-stage").textContent = combat.iron ? "MUKCHEOL COLOSSUS" : `STAGE ${combat.stage}`;
   $("#hud-wave").textContent = combat.boss ? "BOSS" : `WAVE ${combat.wave}/${combat.waveCount}`;
   $("#kill-counter").textContent = `${combat.killed} / ${combat.total}`;
   $("#hp-bar").style.width = `${clamp(p.hp / p.maxHp * 100, 0, 100)}%`;
