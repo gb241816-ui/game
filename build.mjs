@@ -45,4 +45,4 @@ export default {
 
 await writeFile(join(dist, "server", "index.js"), workerSource.trimStart(), "utf8");
 
-console.log(\`Prepared \${publicFiles.length} public files and the Worker entrypoint.\`);
+console.log(`Prepared ${publicFiles.length} public files and the Worker entrypoint.`);
