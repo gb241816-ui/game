@@ -33,7 +33,22 @@ const workerSource = `
 export default {
   async fetch(request, env) {
     if (env.ASSETS && typeof env.ASSETS.fetch === "function") {
-      return env.ASSETS.fetch(request);
+      const originalUrl = new URL(request.url);
+      const candidates = originalUrl.pathname === "/"
+        ? ["/index.html", "/public/index.html"]
+        : [originalUrl.pathname, \`/public\${originalUrl.pathname}\`];
+
+      for (const pathname of candidates) {
+        const assetUrl = new URL(originalUrl);
+        assetUrl.pathname = pathname;
+        const response = await env.ASSETS.fetch(new Request(assetUrl, request));
+        if (response.status !== 404) return response;
+      }
+
+      return new Response("Asset not found.", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8" }
+      });
     }
     return new Response("Static asset binding is unavailable.", {
       status: 500,
