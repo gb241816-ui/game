@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b11">
+  <meta name="description" content="100개의 스테이지와 아이언툼에 도전하는 3인칭 액션 RPG">
+  <title>백층검로: 아이언툼</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <main id="app">
+    <section id="title-screen" class="screen active">
+      <div class="title-backdrop"></div>
+      <div class="title-panel glass">
+        <p class="eyebrow">THIRD-PERSON ACTION RPG</p>
+        <h1><span>백층검로</span><small>아이언툼</small></h1>
+        <p class="tagline">백 개의 문을 넘어, 끝나지 않는 존재를 마주하라.</p>
+        <button id="start-button" class="primary big">게임 시작</button>
+        <button id="how-button" class="ghost">조작법</button>
+      </div>
+      <p class="title-foot">WASD 이동 · Shift 회피 · Space 점프 · 좌클릭 공격 · 1–4 스킬</p>
+    </section>
+
+    <section id="slots-screen" class="screen menu-screen">
+      <header class="menu-header">
+        <button class="back-button ghost" data-back="title-screen">← 뒤로</button>
+        <div><p class="eyebrow">SAVE DATA</p><h2>저장 슬롯</h2></div>
+      </header>
+      <div id="slot-list" class="slot-grid"></div>
+    </section>
+
+    <section id="class-screen" class="screen menu-screen">
+      <header class="menu-header">
+        <button id="class-back" class="back-button ghost">← 슬롯으로</button>
+        <div><p class="eyebrow">CHOOSE YOUR PATH</p><h2>직업 선택</h2></div>
+      </header>
+      <p class="center-note">선택한 슬롯에서는 직업을 변경할 수 없습니다.</p>
+      <div class="class-grid">
+        <article class="class-card glass" data-class="swordsman">
+          <div class="portrait swordsman"></div>
+          <p class="eyebrow">SWORDSMAN</p>
+          <h3>검사</h3>
+          <p>강한 생존력과 변신, 반복 환생으로 한계 없이 성장합니다.</p>
+          <dl><div><dt>체력</dt><dd>500</dd></div><div><dt>공격력</dt><dd>50</dd></div><div><dt>고유</dt><dd>변신 · 환생</dd></div></dl>
+          <button class="primary choose-class">검사 선택</button>
+        </article>
+        <article class="class-card glass" data-class="mage">
+          <div class="portrait mage"></div>
+          <p class="eyebrow">MAGE</p>
+          <h3>마법사</h3>
+          <p>높은 기본 공격력과 원거리 마법으로 초반부터 강합니다.</p>
+          <dl><div><dt>체력</dt><dd>450</dd></div><div><dt>공격력</dt><dd>70</dd></div><div><dt>고유</dt><dd>마나 · 광역 마법</dd></div></dl>
+          <button class="primary choose-class">마법사 선택</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="hub-screen" class="screen menu-screen hub-screen">
+      <header class="hub-header">
+        <div>
+          <p class="eyebrow">THE BLACK TOWER</p>
+          <h2>검은 탑의 문</h2>
+        </div>
+        <div class="hub-actions">
+          <button id="character-button" class="ghost">캐릭터</button>
+          <button id="settings-button" class="ghost">설정</button>
+          <button id="save-exit-button" class="ghost">저장 후 나가기</button>
+        </div>
+      </header>
+      <div class="hub-layout">
+        <aside class="profile-card glass">
+          <div id="hub-portrait" class="portrait mini"></div>
+          <p id="hub-class" class="eyebrow"></p>
+          <h3 id="hub-level"></h3>
+          <div class="mini-bar"><span id="hub-xp-bar"></span></div>
+          <p id="hub-xp" class="muted"></p>
+          <dl id="hub-stats" class="stat-list"></dl>
+        </aside>
+        <section class="stage-card glass">
+          <div class="tower-mark"><span id="stage-number">1</span><small>STAGE</small></div>
+          <button id="stage-down" class="round-button">−</button>
+          <input id="stage-slider" type="range" min="1" max="1" value="1" aria-label="스테이지 선택">
+          <button id="stage-up" class="round-button">+</button>
+          <div id="stage-info" class="stage-info"></div>
+          <button id="enter-stage" class="primary big">스테이지 입장</button>
+          <button id="iron-tomb-button" class="danger big hidden">아이언툼에게 도전</button>
+        </section>
+        <aside class="records-card glass">
+          <p class="eyebrow">RECORDS</p>
+          <h3>진행 기록</h3>
+          <dl id="hub-records" class="stat-list"></dl>
+          <div class="control-summary">
+            <b>전투 조작</b>
+            <span>WASD 이동</span><span>Shift 회피</span><span>Space 점프</span>
+            <span>좌클릭 공격</span><span>우클릭 조준</span><span>1–4 스킬</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen">
+      <canvas id="game-canvas" tabindex="0" aria-label="전투 화면"></canvas>
+      <div id="damage-vignette"></div>
+      <div id="crosshair">◆</div>
+      <div id="lock-marker">LOCK</div>
+      <div class="top-hud">
+        <div class="stage-badge"><span id="hud-stage"></span><small id="hud-wave"></small></div>
+        <div id="boss-hud" class="boss-hud hidden">
+          <p id="boss-name"></p>
+          <div class="boss-bar"><span id="boss-hp-bar"></span></div>
+          <small id="boss-hp-text"></small>
+        </div>
+        <div id="kill-counter" class="kill-counter"></div>
+      </div>
+      <div class="player-hud glass">
+        <div class="hud-bars">
+          <div class="bar-row"><b>HP</b><div class="bar hp"><span id="hp-bar"></span></div><small id="hp-text"></small></div>
+          <div id="mana-row" class="bar-row"><b>MP</b><div class="bar mp"><span id="mana-bar"></span></div><small id="mana-text"></small></div>
+          <div class="bar-row xp-row"><b>XP</b><div class="bar xp"><span id="xp-bar"></span></div><small id="level-text"></small></div>
+        </div>
+        <div id="skill-bar" class="skill-bar"></div>
+        <div class="dodge-box"><span>SHIFT</span><b id="dodge-state">회피 준비</b></div>
+      </div>
+      <div id="combat-message"></div>
+      <button id="pause-button" class="pause-button">Ⅱ</button>
+    </section>
+
+    <section id="result-screen" class="screen overlay-screen">
+      <div class="result-panel glass">
+        <p id="result-kicker" class="eyebrow"></p>
+        <h2 id="result-title"></h2>
+        <div id="result-details" class="result-details"></div>
+        <div id="result-actions" class="result-actions"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="how-dialog" class="modal glass">
+    <button class="modal-close" data-close="how-dialog">×</button>
+    <p class="eyebrow">CONTROLS</p><h2>조작법</h2>
+    <div class="key-grid">
+      <b>W A S D</b><span>카메라 기준 이동</span>
+      <b>SHIFT</b><span>0.5초 무적 회피 · 쿨타임 2초</span>
+      <b>SPACE</b><span>점프</span>
+      <b>좌클릭</b><span>기본 공격 · 누르고 있으면 연속 공격</span>
+      <b>우클릭</b><span>가장 가까운 적 잠금/해제</span>
+      <b>1–4</b><span>직업 스킬</span>
+      <b>ESC</b><span>일시 정지</span>
+    </div>
+  </dialog>
+
+  <dialog id="character-dialog" class="modal wide glass">
+    <button class="modal-close" data-close="character-dialog">×</button>
+    <p class="eyebrow">CHARACTER</p><h2 id="char-title">캐릭터</h2>
+    <div id="stat-points" class="points-pill"></div>
+    <div id="stat-investments" class="investment-list"></div>
+    <div class="modal-actions">
+      <button id="reset-stats" class="ghost">일반 스탯 초기화</button>
+      <button id="rebirth-button" class="danger hidden">환생</button>
+    </div>
+    <section id="rebirth-panel" class="rebirth-panel hidden">
+      <h3>환생의 흔적</h3>
+      <p id="rebirth-summary"></p>
+      <div id="rebirth-investments" class="investment-list compact"></div>
+      <button id="do-rebirth" class="danger">현재 레벨로 환생하기</button>
+    </section>
+  </dialog>
+
+  <dialog id="settings-dialog" class="modal glass">
+    <button class="modal-close" data-close="settings-dialog">×</button>
+    <p class="eyebrow">SETTINGS</p><h2>설정</h2>
+    <label class="setting-row"><span>효과음</span><input id="sound-setting" type="checkbox" checked></label>
+    <label class="setting-row"><span>화면 흔들림</span><input id="shake-setting" type="checkbox" checked></label>
+    <label class="setting-row"><span>피해 숫자</span><input id="numbers-setting" type="checkbox" checked></label>
+    <label class="setting-row"><span>저사양 모드</span><input id="quality-setting" type="checkbox"></label>
+    <p class="muted">저사양 모드는 입자 수와 바닥 격자 밀도를 줄입니다.</p>
+  </dialog>
+
+  <dialog id="pause-dialog" class="modal glass">
+    <p class="eyebrow">PAUSED</p><h2>일시 정지</h2>
+    <button id="resume-button" class="primary">계속하기</button>
+    <button id="retry-button" class="ghost">다시 시작</button>
+    <button id="leave-button" class="ghost">스테이지 나가기</button>
+  </dialog>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
