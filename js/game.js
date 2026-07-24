@@ -1357,12 +1357,13 @@ function drawPlayer(p, point, time) {
   drawShadow(p.x, p.z, .62);
   const classIndex = activeSlot.classId === "swordsman" ? 0 : 1;
   const sw = images.players.width / 2 || 627;
+  const spriteAspect = sw / (images.players.height || 1254);
   const bob = p.y === 0 ? Math.sin(time * 8) * 2 : 0;
   const adjusted = Object.assign({}, point, { y: point.y + bob });
   if (p.invuln > 0) {
     ctx.save(); ctx.globalAlpha = .18;
-    drawSprite(images.players, classIndex * sw, 0, sw, images.players.height, { ...adjusted, x: adjusted.x - 18 }, 2.45, 1, .35);
-    drawSprite(images.players, classIndex * sw, 0, sw, images.players.height, { ...adjusted, x: adjusted.x + 18 }, 2.45, 1, .35);
+    drawSprite(images.players, classIndex * sw, 0, sw, images.players.height, { ...adjusted, x: adjusted.x - 18 }, 2.45, spriteAspect, .35);
+    drawSprite(images.players, classIndex * sw, 0, sw, images.players.height, { ...adjusted, x: adjusted.x + 18 }, 2.45, spriteAspect, .35);
     ctx.restore();
   }
   if (p.transformed) {
@@ -1370,7 +1371,7 @@ function drawPlayer(p, point, time) {
     drawGroundCircle(p.x, p.z, 1.2, "#db2946", .12);
     ctx.restore();
   }
-  drawSprite(images.players, classIndex * sw, 0, sw, images.players.height, adjusted, 2.45, 1, 1);
+  drawSprite(images.players, classIndex * sw, 0, sw, images.players.height, adjusted, 2.45, spriteAspect, 1);
   if (p.shield > 0) drawGroundCircle(p.x, p.z, 1.25, "#ff8a42", .08, 3);
 }
 
@@ -1382,14 +1383,14 @@ function drawEnemy(enemy, point, time) {
     const cols = 5, rows = 2;
     const sw = images.bosses.width / cols, sh = images.bosses.height / rows;
     const sx = (enemy.atlas % cols) * sw, sy = Math.floor(enemy.atlas / cols) * sh;
-    drawSprite(images.bosses, sx, sy, sw, sh, point, enemy.height, .95, enemy.alpha, enemy.hitFlash > 0);
+    drawSprite(images.bosses, sx, sy, sw, sh, point, enemy.height, sw / sh, enemy.alpha, enemy.hitFlash > 0);
   } else {
     const cols = 4, rows = 2;
     const sw = images.monsters.width / cols, sh = images.monsters.height / rows;
     const sx = (enemy.atlas % cols) * sw, sy = Math.floor(enemy.atlas / cols) * sh;
     const fly = enemy.role === 6 ? Math.sin(time * 5 + indexSeed(enemy)) * .25 + .65 : 0;
     const adjusted = fly ? project(enemy.x, fly, enemy.z) : point;
-    drawSprite(images.monsters, sx, sy, sw, sh, adjusted, enemy.height, .9, enemy.alpha, enemy.hitFlash > 0);
+    drawSprite(images.monsters, sx, sy, sw, sh, adjusted, enemy.height, sw / sh, enemy.alpha, enemy.hitFlash > 0);
   }
   if (!enemy.dead && !enemy.boss) {
     const w = clamp(1.15 * point.scale, 28, 80);

@@ -66,9 +66,9 @@ button:disabled { opacity: .35; cursor: not-allowed; }
 .class-card dl { display: flex; justify-content: center; gap: 1.6rem; }
 .class-card dt { font-size: .72rem; color: var(--muted); }
 .class-card dd { margin: .25rem 0; font-weight: 800; }
-.portrait { height: 310px; background-image: url("../assets/concepts/players.png"); background-size: 200% 100%; background-repeat: no-repeat; background-position: left center; filter: drop-shadow(0 18px 18px #000); }
+.portrait { width: 155px; height: 310px; margin-inline: auto; background-image: url("../assets/concepts/players.png"); background-size: 200% 100%; background-repeat: no-repeat; background-position: left center; filter: drop-shadow(0 18px 18px #000); }
 .portrait.mage { background-position: right center; }
-.portrait.mini { width: 160px; height: 160px; margin: auto; }
+.portrait.mini { width: 80px; height: 160px; margin: auto; }
 
 .hub-screen { background: radial-gradient(circle at 50% 15%, #292a2f, #0a0c12 58%); }
 .hub-header { justify-content: space-between; }
@@ -163,7 +163,8 @@ button:disabled { opacity: .35; cursor: not-allowed; }
   .profile-card, .records-card { display: none; }
   .stage-card { min-height: 68vh; }
   .class-grid { grid-template-columns: 1fr; }
-  .portrait { height: 230px; }
+  .portrait { width: 115px; height: 230px; }
+  .portrait.mini { width: 80px; height: 160px; }
   .player-hud { grid-template-columns: 1fr; }
   .skill-bar { justify-content: center; grid-row: 1; }
   .dodge-box { display: none; }
